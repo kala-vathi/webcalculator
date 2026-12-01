@@ -8,7 +8,9 @@ pipeline {
         }
         stage ('build') {
             steps {
-                sh 'mvn clean install'
+               dir ('web-calculator-main') {
+                  sh 'mvn clean install'
+               }
             }
         }
     }
