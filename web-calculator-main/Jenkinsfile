@@ -16,5 +16,10 @@ pipeline {
                }
             }
         }
+       stage ("quality-analysis") {
+            steps {
+                sh "mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=http://3.110.92.140:9000 -Dsonar.token=sqp_e6a55561b427788ca21bdc4ecdda9c7633e9ee4c"
+            }
+        }
     }
 }
