@@ -36,7 +36,7 @@ pipeline {
             passwordVariable: 'NEXUS_PASSWORD'
         )]) {
             sh '''
-                mvn deploy -s settings.xml
+                mvn deploy -s settings.xml '''
                 }
            }
       }
