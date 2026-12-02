@@ -30,6 +30,7 @@ pipeline {
     }
        stage ('publish-to-nexus') {
           steps {
+             dir ('web-calculator-main') {
              withCredentials([usernamePassword(
             credentialsId: 'nexus-cred',
             usernameVariable: 'NEXUS_USERNAME',
@@ -41,4 +42,5 @@ pipeline {
            }
       }
    }
+}
 }
