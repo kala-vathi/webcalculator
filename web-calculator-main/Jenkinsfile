@@ -25,10 +25,10 @@ pipeline {
             ) {
                 sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
             }
-               }
-            }
-       }
-       stage ('quality-analysis2) {
+          }
+        }
+      }
+       stage ("quality-analysis2") {
               steps {
                  dir('web-calculator-main') {
                   // Second SonarQube Server
@@ -38,7 +38,7 @@ pipeline {
             ) {
                 sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
             }
-        }
+         }
        }
     }
        stage ('publish-to-nexus') {
