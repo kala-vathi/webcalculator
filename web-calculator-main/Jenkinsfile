@@ -25,6 +25,12 @@ pipeline {
             ) {
                 sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
             }
+               }
+            }
+       }
+       stage ('quality-analysis2) {
+              steps {
+                 dir('web-calculator-main') {
                   // Second SonarQube Server
             withSonarQubeEnv(
                 installationName: 'sonar2',
