@@ -25,6 +25,13 @@ pipeline {
             ) {
                 sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
             }
+                  // Second SonarQube Server
+            withSonarQubeEnv(
+                installationName: 'sonar2',
+                credentialsId: 'sonar-token2'
+            ) {
+                sh 'mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
+            }
         }
        }
     }
