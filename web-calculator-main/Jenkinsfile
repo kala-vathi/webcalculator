@@ -30,6 +30,15 @@ pipeline {
     }
        stage ('publish-to-nexus') {
           steps {
-             
-}
+             withCredentials([usernamePassword(
+            credentialsId: 'nexus',
+            usernameVariable: 'NEXUS_USERNAME',
+            passwordVariable: 'NEXUS_PASSWORD'
+        )]) {
+            sh '''
+                mvn deploy -s settings.xml
+                }
+           }
+      }
+   }
 }
